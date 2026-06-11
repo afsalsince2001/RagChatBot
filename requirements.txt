@@ -1,0 +1,20 @@
+# Core LangChain packages
+langchain
+langchain-community
+langchain-openai
+langchain-huggingface
+langchain-text-splitters
+langchain-core
+
+# Vector store
+faiss-cpu
+
+# Free local embeddings (downloads model on first run)
+sentence-transformers
+
+# HuggingFace integration and local LLMs
+langchain-huggingface
+transformers
+
+# Environment variables
+python-dotenv

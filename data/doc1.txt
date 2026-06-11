@@ -1,0 +1,13 @@
+LangChain is an open-source framework designed to help developers build applications powered by large language models (LLMs). It provides a set of modular components that can be chained together to create sophisticated AI-powered pipelines.
+
+LangChain supports many LLM providers including OpenAI, Anthropic, HuggingFace, Cohere, and more. It abstracts the complexity of working with these models behind a consistent interface, so developers can switch providers with minimal code changes.
+
+One of LangChain's most important features is its support for Retrieval-Augmented Generation (RAG). In a RAG pipeline, LangChain retrieves relevant documents from a knowledge base and injects them into the LLM's prompt, grounding the model's response in factual, up-to-date information.
+
+LangChain also supports conversational memory. Memory components allow an LLM to retain context across multiple turns of a conversation, making it feel more natural and coherent to the user. ConversationBufferMemory stores the full conversation history, while ConversationSummaryMemory stores a summarized version to save tokens.
+
+LangChain's chain system allows composing multiple steps — such as document retrieval, prompt formatting, LLM calls, and output parsing — into repeatable pipelines. This makes building complex AI workflows easy to understand and maintain.
+
+LangChain Expression Language (LCEL) is the modern way to compose chains using pipe operators, making the code cleaner and more readable. LCEL chains are lazy-evaluated and support streaming out of the box.
+
+The FAISS vector store integration in LangChain allows storing and searching millions of document embeddings efficiently using approximate nearest neighbour algorithms. This is the core of the retrieval step in any RAG system.

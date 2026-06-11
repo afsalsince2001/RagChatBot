@@ -1,0 +1,13 @@
+Retrieval-Augmented Generation (RAG) is an AI architecture that improves the quality and factual accuracy of LLM responses by combining two steps: retrieval and generation.
+
+In the retrieval step, a query is converted into a numerical vector (called an embedding) and compared against a database of pre-indexed document embeddings. The most semantically similar chunks of text are retrieved. This is different from keyword search — it understands meaning, not just exact words.
+
+In the generation step, the retrieved text chunks are combined with the user's original question and passed to a large language model as context. The LLM then generates an answer grounded in the retrieved information rather than relying solely on its parametric memory.
+
+RAG solves a fundamental problem with LLMs: they can only "know" what was in their training data. RAG allows them to access private, domain-specific, or up-to-date knowledge stored in documents that were never part of training.
+
+The benefits of RAG include: improved factual accuracy, reduced hallucination, the ability to cite sources, no need to retrain or fine-tune the model when knowledge changes, and the ability to work with private or proprietary data.
+
+A typical RAG pipeline involves: (1) loading documents, (2) splitting them into chunks, (3) generating embeddings for each chunk, (4) storing embeddings in a vector database, (5) at query time — embedding the question, searching the vector database, retrieving top-k results, and (6) passing those results along with the question to the LLM for answer generation.
+
+RAG systems can be enhanced with conversational memory so that follow-up questions understand what was asked previously. This makes RAG suitable for building intelligent chatbots that can answer questions over a knowledge base.

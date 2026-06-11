@@ -1,0 +1,15 @@
+Vector databases are specialized databases designed to store, index, and search high-dimensional vectors efficiently. They are the backbone of modern AI search and retrieval systems.
+
+An embedding is a dense numerical representation of a piece of text. For example, the sentence "the cat sat on the mat" is transformed into a vector of hundreds of floating-point numbers by an embedding model. Semantically similar sentences produce vectors that are numerically close to each other.
+
+FAISS (Facebook AI Similarity Search) is an open-source library developed by Meta AI for efficient similarity search over dense vectors. It is widely used in production AI systems and supports both CPU and GPU execution.
+
+FAISS works by building an index of all your document embeddings. When a query embedding arrives, FAISS quickly finds the most similar vectors using algorithms like Flat (exact brute force), IVF (inverted file index for approximate search), or HNSW (hierarchical navigable small world graph).
+
+In a RAG system, FAISS serves as the retrieval engine. Documents are chunked, embedded, and stored in a FAISS index at setup time. At query time, the user's question is embedded and compared against all stored document embeddings. The top-k most similar chunks are returned as context for the LLM.
+
+LangChain's FAISS integration (langchain_community.vectorstores.FAISS) wraps the raw FAISS library with a convenient Python interface. You can create a vectorstore from a list of documents in one line: FAISS.from_documents(chunks, embeddings).
+
+FAISS indexes can be saved to disk with vectorstore.save_local() and loaded again with FAISS.load_local(), meaning you don't need to re-embed documents every time the application starts, which saves significant time and cost.
+
+Sentence Transformers is a Python library that provides pre-trained models for computing dense vector embeddings of sentences and paragraphs. The model all-MiniLM-L6-v2 is a lightweight, fast model that produces 384-dimensional embeddings and performs very well on semantic similarity tasks despite being only 22 MB in size.
